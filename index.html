@@ -813,33 +813,61 @@ function trackShipment(event) {
 
 // Shipping Quote Form
 
-document.getElementById("quoteForm").addEventListener("submit", function(event) {
+document.getElementById("quoteForm").addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    const details = `
-NEW SHIPPING QUOTATION REQUEST
+    const email = document.getElementById("email").value;
 
-Name: ${document.getElementById("name").value}
-Mobile: ${document.getElementById("phone").value}
-Email: ${document.getElementById("email").value}
-Shipping Type: ${document.getElementById("shippingType").value}
-Destination: ${document.getElementById("destination").value}
-Parcel Type: ${document.getElementById("parcelType").value}
-Weight: ${document.getElementById("weight").value} KG
-Dimensions: ${document.getElementById("dimensions").value}
-Packing: ${document.getElementById("packing").value}
-Pickup: ${document.getElementById("pickup").value}
-Additional Details: ${document.getElementById("message").value}
-`;
+    const details = {
+        _subject: "New Shipping Quotation - RAM GLOBAL EXPRESS",
+        _replyto: email,
 
-    const url = "https://wa.me/91XXXXXXXXXX?text=" +
-                encodeURIComponent(details);
+        Name: document.getElementById("name").value,
+        Mobile: document.getElementById("phone").value,
+        Email: email,
 
-    window.open(url, "_blank");
+        Shipping_Type: document.getElementById("shippingType").value,
+        Destination: document.getElementById("destination").value,
+        Parcel_Type: document.getElementById("parcelType").value,
+        Weight: document.getElementById("weight").value,
+        Dimensions: document.getElementById("dimensions").value,
+        Packing: document.getElementById("packing").value,
+        Pickup: document.getElementById("pickup").value,
+        Additional_Details: document.getElementById("message").value
+    };
+
+    try {
+
+        const response = await fetch(
+            "https://formsubmit.co/ajax/anil.sairam023@gmail.com",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify(details)
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || result.success !== "true") {
+            throw new Error("Submission failed");
+        }
+
+        alert("Thank you! Your quotation request has been submitted successfully.");
+
+        document.getElementById("quoteForm").reset();
+
+    } catch (error) {
+
+        alert("Unable to submit your request. Please try again.");
+
+    }
 
 });
-
 </script>
 
 </body>
