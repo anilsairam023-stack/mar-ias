@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,14 +53,11 @@ header {
     align-items: center;
 }
 
-.logo {
-    font-size: 23px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.logo span {
-    color: var(--orange);
+.logo img {
+    height: 60px;
+    width: auto;
+    max-width: 260px;
+    object-fit: contain;
 }
 
 nav {
@@ -89,26 +87,24 @@ nav a:hover {
 }
 
 .hero {
-    background:
-        radial-gradient(circle at 85% 30%, rgba(245,158,11,0.22), transparent 35%),
-        linear-gradient(120deg, #111827, #263442 65%, #17212b);
-    background-size: cover;
-    background-position: center;
-    color: #ffffff;
-    padding: 125px 0;
-    min-height: 480px;
+    background: linear-gradient(120deg, #101820, #263238, #172126);
+    min-height: 550px;
+    padding: 120px 20px;
     display: flex;
     align-items: center;
+    color: white;
 }
 
 .hero-content {
-    max-width: 700px;
+    max-width: 850px;
 }
 
 .hero h1 {
-    font-size: clamp(36px, 5vw, 58px);
+    color: white;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 800;
     line-height: 1.15;
-    margin-bottom: 22px;
+    margin-bottom: 25px;
 }
 
 .hero h1 span {
@@ -116,31 +112,42 @@ nav a:hover {
 }
 
 .hero p {
-    font-size: 18px;
+    color: #e0e0e0;
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 700px;
     margin-bottom: 30px;
-    color: #e4eaf1;
 }
 
 .btn {
     display: inline-block;
-    background: var(--orange);
-    color: white;
-    padding: 13px 24px;
-    border-radius: 5px;
+    background: #f5a623;
+    color: #172126;
+    padding: 15px 28px;
+    border-radius: 6px;
     text-decoration: none;
-    font-weight: bold;
-    border: none;
+    font-weight: 700;
+    border: 2px solid #f5a623;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .btn:hover {
-    background: #e87900;
+    background: white;
+    color: #172126;
+    border-color: white;
 }
 
 .btn-outline {
     background: transparent;
-    border: 2px solid white;
+    color: white;
+    border: 2px solid #f5a623;
     margin-left: 10px;
+}
+
+.btn-outline:hover {
+    background: #f5a623;
+    color: #172126;
 }
 
 section {
@@ -274,6 +281,11 @@ textarea {
     font-size: 15px;
 }
 
+.form-box button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .quote {
     background: var(--light);
 }
@@ -326,7 +338,6 @@ footer {
 }
 
 @media(max-width: 850px) {
-
     .menu-btn {
         display: block;
     }
@@ -378,70 +389,6 @@ footer {
         padding: 22px;
     }
 }
-/* PREMIUM HOMEPAGE REDESIGN */
-
-.hero {
-    background: linear-gradient(
-        120deg,
-        #101820,
-        #263238,
-        #172126
-    ) !important;
-
-    min-height: 550px;
-    padding: 120px 20px;
-    display: flex;
-    align-items: center;
-}
-
-.hero-content {
-    max-width: 850px;
-}
-
-.hero h1 {
-    color: #ffffff !important;
-    background: transparent !important;
-    font-size: clamp(38px, 5vw, 65px);
-    font-weight: 800;
-    line-height: 1.15;
-    margin-bottom: 25px;
-}
-
-.hero p {
-    color: #e0e0e0 !important;
-    background: transparent !important;
-    font-size: 19px;
-    line-height: 1.8;
-    max-width: 700px;
-    margin-bottom: 30px;
-}
-
-.hero .btn {
-    background: #f5a623 !important;
-    color: #172126 !important;
-    border: 2px solid #f5a623 !important;
-    border-radius: 6px;
-    padding: 15px 28px;
-    font-weight: 700;
-    transition: 0.3s;
-}
-
-.hero .btn:hover {
-    background: #ffffff !important;
-    color: #172126 !important;
-    border-color: #ffffff !important;
-}
-
-.hero .btn-outline {
-    background: transparent !important;
-    color: #ffffff !important;
-    border: 2px solid #f5a623 !important;
-}
-
-.hero .btn-outline:hover {
-    background: #f5a623 !important;
-    color: #172126 !important;
-}
 </style>
 </head>
 
@@ -451,9 +398,7 @@ footer {
 <div class="container navbar">
 
 <div class="logo">
-    <img src="/mar-ias/logo.jpeg"
-         alt="RAM GLOBAL EXPRESS"
-         style="height:60px; width:auto; max-width:260px; object-fit:contain;">
+<img src="logo.jpeg" alt="RAM GLOBAL EXPRESS">
 </div>
 
 <button class="menu-btn" onclick="toggleMenu()">☰</button>
@@ -475,9 +420,7 @@ footer {
 <section class="hero" id="home">
 <div class="container hero-content">
 
-<h1>
-FROM VIZAG TO <span>THE WORLD.</span>
-</h1>
+<h1>FROM VIZAG TO <span>THE WORLD.</span></h1>
 
 <p>
 Your trusted destination for domestic and international
@@ -487,7 +430,6 @@ and around the world.
 </p>
 
 <a href="#quote" class="btn">GET A FREE QUOTE</a>
-
 <a href="#services" class="btn btn-outline">OUR SERVICES</a>
 
 </div>
@@ -522,8 +464,7 @@ careful handling and customer support.
 </div>
 
 <div>
-<img
-src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=900&q=80"
+<img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=900&q=80"
 alt="Parcel packing and shipping">
 </div>
 
@@ -545,56 +486,37 @@ alt="Parcel packing and shipping">
 <div class="card">
 <div class="icon">🌍</div>
 <h3>International Courier</h3>
-<p>
-Send documents and parcels from India to
-international destinations, subject to
-destination and service availability.
-</p>
+<p>Send documents and parcels from India to international destinations, subject to destination and service availability.</p>
 </div>
 
 <div class="card">
 <div class="icon">🇮🇳</div>
 <h3>Domestic Courier</h3>
-<p>
-Convenient parcel and document delivery
-services across India.
-</p>
+<p>Convenient parcel and document delivery services across India.</p>
 </div>
 
 <div class="card">
 <div class="icon">📦</div>
 <h3>Professional Packing</h3>
-<p>
-We help pack your parcels carefully
-before arranging shipment and delivery.
-</p>
+<p>We help pack your parcels carefully before arranging shipment and delivery.</p>
 </div>
 
 <div class="card">
 <div class="icon">📄</div>
 <h3>Document Delivery</h3>
-<p>
-Courier arrangements for important
-documents and business paperwork.
-</p>
+<p>Courier arrangements for important documents and business paperwork.</p>
 </div>
 
 <div class="card">
 <div class="icon">🏢</div>
 <h3>Business Shipping</h3>
-<p>
-Courier support for businesses,
-sellers and regular parcel shipments.
-</p>
+<p>Courier support for businesses, sellers and regular parcel shipments.</p>
 </div>
 
 <div class="card">
 <div class="icon">🚚</div>
 <h3>Pickup Assistance</h3>
-<p>
-Ask us about parcel pickup arrangements
-and delivery availability for your location.
-</p>
+<p>Ask us about parcel pickup arrangements and delivery availability for your location.</p>
 </div>
 
 </div>
@@ -636,11 +558,8 @@ delivery to your chosen destination.
 
 <form onsubmit="trackShipment(event)">
 
-<input
-type="text"
-id="trackingNumber"
-placeholder="Enter your Tracking Number"
-required>
+<input type="text" id="trackingNumber"
+placeholder="Enter your Tracking Number" required>
 
 <button class="btn" type="submit">
 CHECK SHIPMENT STATUS
@@ -687,8 +606,7 @@ placeholder="Email Address">
 </select>
 
 <input type="text" id="destination"
-placeholder="Destination City / State / Country"
-required>
+placeholder="Destination City / State / Country" required>
 
 <select id="parcelType" required>
 <option value="">Select Parcel Type</option>
@@ -735,6 +653,7 @@ SUBMIT QUOTATION REQUEST
 <div class="container contact-grid">
 
 <div>
+
 <h2>Contact RAM GLOBAL EXPRESS</h2>
 
 <p>📍 Operating from Visakhapatnam, Andhra Pradesh, India.</p>
@@ -743,15 +662,22 @@ SUBMIT QUOTATION REQUEST
 
 <p>📦 Professional Parcel Packing Assistance</p>
 
-<p>📞 Phone: Add your business number</p>
+<p>📞 Phone:
+<a href="tel:+919059084876">+91 90590 84876</a>
+</p>
 
-<p>✉️ Email: Add your business email</p>
+<p>✉️ Email:
+<a href="mailto:anil.sairam023@gmail.com">
+anil.sairam023@gmail.com
+</a>
+</p>
 
 <a href="#quote" class="btn">Send an Enquiry</a>
 
 </div>
 
 <div>
+
 <h2>Let's Ship Together</h2>
 
 <p>
@@ -771,19 +697,30 @@ packing assistance and shipping quotations.
 </section>
 
 <footer>
+
 <p>© 2026 RAM GLOBAL EXPRESS. All Rights Reserved.</p>
+
 <p>Operating from Visakhapatnam, Andhra Pradesh, India.</p>
+
 </footer>
 
+<!-- FLOATING WHATSAPP BUTTON -->
+
 <a class="whatsapp"
-href="https://wa.me/91XXXXXXXXXX"
-target="_blank">
+href="https://wa.me/919059084876"
+target="_blank"
+rel="noopener">
 WhatsApp Us
 </a>
 
 <script>
 
-// Mobile Navigation
+// BUSINESS CONTACT DETAILS
+
+const BUSINESS_WHATSAPP = "919059084876";
+const BUSINESS_EMAIL = "anil.sairam023@gmail.com";
+
+// MOBILE NAVIGATION
 
 function toggleMenu() {
     document.getElementById("navMenu").classList.toggle("active");
@@ -795,79 +732,167 @@ document.querySelectorAll("#navMenu a").forEach(link => {
     });
 });
 
-// Shipment Tracking Enquiry
+// SHIPMENT TRACKING ENQUIRY
 
 function trackShipment(event) {
+
     event.preventDefault();
 
-    const number = document.getElementById("trackingNumber").value;
+    const number = document.getElementById("trackingNumber").value.trim();
+
+    if (!number) {
+        alert("Please enter your tracking number.");
+        return;
+    }
 
     const message =
         "Hello RAM GLOBAL EXPRESS, I want to check my shipment status. Tracking Number: " + number;
 
     window.open(
-        "https://wa.me/91XXXXXXXXXX?text=" + encodeURIComponent(message),
+        "https://wa.me/" + BUSINESS_WHATSAPP +
+        "?text=" + encodeURIComponent(message),
         "_blank"
     );
 }
 
-// Shipping Quote Form
+// SHIPPING QUOTATION FORM
 
 document.getElementById("quoteForm").addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    const email = document.getElementById("email").value;
+    const form = event.currentTarget;
+
+    if (!form.reportValidity()) {
+        return;
+    }
+
+    const email = document.getElementById("email").value.trim();
 
     const details = {
-        _subject: "New Shipping Quotation - RAM GLOBAL EXPRESS",
-        _replyto: email,
 
-        Name: document.getElementById("name").value,
-        Mobile: document.getElementById("phone").value,
-        Email: email,
+        _subject: "New Shipping Quotation - RAM GLOBAL EXPRESS",
+        _replyto: email || BUSINESS_EMAIL,
+        _template: "table",
+
+        Name: document.getElementById("name").value.trim(),
+        Mobile: document.getElementById("phone").value.trim(),
+        Email: email || "Not provided",
 
         Shipping_Type: document.getElementById("shippingType").value,
-        Destination: document.getElementById("destination").value,
+        Destination: document.getElementById("destination").value.trim(),
         Parcel_Type: document.getElementById("parcelType").value,
-        Weight: document.getElementById("weight").value,
-        Dimensions: document.getElementById("dimensions").value,
-        Packing: document.getElementById("packing").value,
-        Pickup: document.getElementById("pickup").value,
-        Additional_Details: document.getElementById("message").value
+
+        Weight_KG: document.getElementById("weight").value,
+
+        Dimensions: document.getElementById("dimensions").value.trim() || "Not provided",
+
+        Packing: document.getElementById("packing").value || "Not specified",
+
+        Pickup: document.getElementById("pickup").value || "Not specified",
+
+        Additional_Details: document.getElementById("message").value.trim() || "None"
+
     };
+
+    const whatsappMessage =
+
+        "NEW SHIPPING QUOTATION REQUEST - RAM GLOBAL EXPRESS\n\n" +
+
+        "Name: " + details.Name + "\n" +
+        "Mobile: " + details.Mobile + "\n" +
+        "Email: " + details.Email + "\n" +
+        "Shipping Type: " + details.Shipping_Type + "\n" +
+        "Destination: " + details.Destination + "\n" +
+        "Parcel Type: " + details.Parcel_Type + "\n" +
+        "Weight: " + details.Weight_KG + " KG\n" +
+        "Dimensions: " + details.Dimensions + "\n" +
+        "Packing: " + details.Packing + "\n" +
+        "Pickup: " + details.Pickup + "\n" +
+        "Additional Details: " + details.Additional_Details;
+
+    // OPEN WHATSAPP
+
+    const whatsappWindow = window.open(
+        "https://wa.me/" + BUSINESS_WHATSAPP +
+        "?text=" + encodeURIComponent(whatsappMessage),
+        "_blank"
+    );
+
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    submitButton.disabled = true;
+    submitButton.textContent = "SENDING EMAIL...";
 
     try {
 
+        // SEND EMAIL USING FORMSUBMIT
+
         const response = await fetch(
-            "https://formsubmit.co/ajax/anil.sairam023@gmail.com",
+            "https://formsubmit.co/ajax/" + BUSINESS_EMAIL,
             {
                 method: "POST",
+
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json"
                 },
+
                 body: JSON.stringify(details)
             }
         );
 
         const result = await response.json();
 
-        if (!response.ok || result.success !== "true") {
-            throw new Error("Submission failed");
+        if (
+            !response.ok ||
+            result.success !== true &&
+            result.success !== "true"
+        ) {
+            throw new Error(
+                result.message || "Email submission was not accepted."
+            );
         }
 
-        alert("Thank you! Your quotation request has been submitted successfully.");
+        alert(
+            "Your quotation request was accepted by the email service. " +
+            "WhatsApp has also been opened. Please press SEND in WhatsApp. " +
+            "If this is your first FormSubmit submission, check your inbox " +
+            "for an activation email and confirm it."
+        );
 
-        document.getElementById("quoteForm").reset();
+        form.reset();
 
     } catch (error) {
 
-        alert("Unable to submit your request. Please try again.");
+        console.error("Email submission error:", error);
+
+        alert(
+            "WhatsApp has been opened. Please press SEND there. " +
+            "Email submission could not be confirmed. Check your internet " +
+            "connection and make sure FormSubmit is activated for " +
+            BUSINESS_EMAIL + "."
+        );
+
+        if (whatsappWindow === null) {
+
+            alert(
+                "Your browser may have blocked the WhatsApp pop-up. " +
+                "Allow pop-ups and submit again."
+            );
+
+        }
+
+    } finally {
+
+        submitButton.disabled = false;
+
+        submitButton.textContent = "SUBMIT QUOTATION REQUEST";
 
     }
 
 });
+
 </script>
 
 </body>
