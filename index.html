@@ -89,13 +89,16 @@ nav a:hover {
 }
 
 .hero {
-    background: linear-gradient(110deg, rgba(9,31,57,.96), rgba(17,62,103,.84)),
-    url('https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=1800&q=85');
-
+    background:
+        radial-gradient(circle at 85% 30%, rgba(245,158,11,0.22), transparent 35%),
+        linear-gradient(120deg, #111827, #263442 65%, #17212b);
     background-size: cover;
     background-position: center;
-    color: white;
+    color: #ffffff;
     padding: 125px 0;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
 }
 
 .hero-content {
