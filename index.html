@@ -1,1425 +1,480 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>RAM GLOBAL EXPRESS | Domestic & International Courier</title>
-
-<meta name="description" content="RAM GLOBAL EXPRESS provides domestic and international courier services, parcel packing and shipping assistance from Visakhapatnam, India.">
+<title>RAM GLOBAL EXPRESS | Courier & Shipping</title>
+<meta name="description" content="RAM GLOBAL EXPRESS offers domestic and international courier, parcel packing and shipping assistance from Visakhapatnam, India.">
 
 <style>
 :root {
-    --navy: #101c2c;
-    --navy-light: #1b2d43;
-    --orange: #ff7a00;
-    --white: #ffffff;
-    --light: #f4f6f8;
-    --text: #263445;
-    --muted: #687586;
+    --navy:#101c2c;
+    --navy-light:#1b2d43;
+    --orange:#ff7a00;
+    --white:#fff;
+    --light:#f4f6f8;
+    --text:#263445;
+    --muted:#687586;
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--text);line-height:1.6}
+a{text-decoration:none}
+.container{width:90%;max-width:1200px;margin:auto}
+.btn{display:inline-block;padding:13px 25px;border-radius:5px;font-weight:bold;transition:.3s;cursor:pointer;border:none}
+.btn-orange{background:var(--orange);color:white}
+.btn-orange:hover{background:#e56d00;transform:translateY(-2px)}
+.btn-outline{border:2px solid white;color:white}
+.btn-outline:hover{background:white;color:var(--navy)}
+header{background:var(--navy);padding:15px 0;position:sticky;top:0;z-index:1000}
+.navbar{display:flex;justify-content:space-between;align-items:center}
+.logo-area{display:flex;align-items:center;gap:12px}
+.logo-area img{width:58px;height:58px;object-fit:contain;border-radius:5px;background:white}
+.logo-text{color:white;font-size:19px;font-weight:bold;letter-spacing:1px}
+.logo-text span{display:block;color:var(--orange);font-size:11px;letter-spacing:3px}
+.nav-links{display:flex;align-items:center;gap:22px}
+.nav-links a{color:white;font-size:14px;font-weight:600}
+.nav-links a:hover{color:var(--orange)}
+.menu-toggle{display:none;color:white;font-size:28px;background:none;border:none;cursor:pointer}
+.hero{
+background:linear-gradient(90deg,rgba(10,23,40,.96),rgba(10,23,40,.65)),
+url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1800&q=85");
+background-size:cover;background-position:center;color:white;padding:120px 0;min-height:570px;display:flex;align-items:center
+}
+.hero-content{max-width:700px}
+.hero-label{color:var(--orange);font-weight:bold;letter-spacing:3px;font-size:13px;margin-bottom:18px}
+.hero h1{font-size:49px;line-height:1.2;margin-bottom:22px}
+.hero h1 span{color:var(--orange)}
+.hero p{font-size:17px;color:#e1e7ef;max-width:620px;margin-bottom:30px}
+.hero-buttons{display:flex;gap:15px;flex-wrap:wrap}
+section{padding:80px 0}
+.section-heading{text-align:center;max-width:700px;margin:0 auto 45px}
+.section-heading .tag{color:var(--orange);font-weight:bold;letter-spacing:2px;font-size:13px}
+.section-heading h2{color:var(--navy);font-size:34px;margin:10px 0}
+.section-heading p{color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about-content h2{color:var(--navy);font-size:34px;margin-bottom:20px}
+.about-content p{color:var(--muted);margin-bottom:15px}
+.about-image{min-height:330px;border-radius:12px;background:url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=85");background-size:cover;background-position:center}
+.services-section,.why-section,.faq-section,.tracking-section{background:var(--light)}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.service-card{background:white;padding:30px 23px;border-radius:10px;border-bottom:4px solid transparent;box-shadow:0 5px 20px rgba(0,0,0,.05);transition:.3s}
+.service-card:hover{transform:translateY(-7px);border-bottom-color:var(--orange)}
+.service-icon{font-size:36px;margin-bottom:17px}
+.service-card h3{color:var(--navy);margin-bottom:12px;font-size:19px}
+.service-card p{color:var(--muted);font-size:14px}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.process-card{text-align:center;padding:20px}
+.process-number{width:65px;height:65px;border-radius:50%;background:var(--navy);color:white;font-size:24px;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;border:4px solid #ffe2c5}
+.process-card h3{color:var(--navy);margin-bottom:10px}
+.process-card p{color:var(--muted);font-size:14px}
+.destination-section{background:var(--navy);color:white}
+.destination-section .section-heading h2{color:white}
+.destination-section .section-heading p{color:#cbd4df}
+.destination-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.destination-card{padding:25px;text-align:center;border:1px solid rgba(255,255,255,.15);border-radius:8px;background:rgba(255,255,255,.05)}
+.destination-card span{font-size:35px}
+.destination-card h3{margin-top:10px}
+.destination-note{text-align:center;color:#cbd4df;font-size:13px;margin-top:25px}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.why-card{background:white;padding:28px;border-radius:9px}
+.why-card h3{color:var(--navy);margin-bottom:10px}
+.why-card p{color:var(--muted);font-size:14px}
+.packing-box{background:var(--navy);color:white;border-radius:12px;padding:45px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.packing-box h2{font-size:30px;margin-bottom:12px}
+.packing-box p{color:#d1dae5;max-width:650px}
+
+/* RATE CALCULATOR */
+.calculator-section{background:#fff}
+.calculator-box{max-width:850px;margin:auto;background:var(--light);padding:35px;border-radius:12px;box-shadow:0 5px 25px rgba(0,0,0,.06)}
+.calculator-tabs{display:flex;gap:10px;margin-bottom:25px}
+.calculator-tabs button{flex:1;padding:14px;border:1px solid #ccd3dc;background:white;border-radius:6px;font-weight:bold;cursor:pointer;color:var(--navy)}
+.calculator-tabs button.active{background:var(--navy);color:white;border-color:var(--navy)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-weight:bold;color:var(--navy);margin-bottom:7px;font-size:14px}
+.form-group input,.form-group select,.form-group textarea,.tracking-box input{
+width:100%;padding:13px;border:1px solid #d5dce5;border-radius:5px;font-size:14px;background:white
+}
+.form-group.full{grid-column:1/-1}
+.dimensions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.demo-notice{background:#fff4e8;border:1px solid #ffd3a8;color:#75400c;padding:13px;border-radius:6px;font-size:13px;margin-bottom:22px}
+.rate-result{display:none;background:white;padding:25px;border-radius:8px;margin-top:25px;border:1px solid #e1e5eb}
+.rate-result h3{color:var(--navy);margin-bottom:8px}
+.price-value{font-size:34px;font-weight:bold;color:var(--orange);margin:8px 0}
+.rate-details{color:var(--muted);font-size:13px;margin:5px 0}
+.rate-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.form-note{color:var(--muted);font-size:13px;margin-top:12px}
+.tracking-box{max-width:650px;margin:auto;background:white;padding:35px;border-radius:10px;box-shadow:0 5px 25px rgba(0,0,0,.06);text-align:center}
+.tracking-box h2{color:var(--navy);margin-bottom:12px}
+.tracking-box p{color:var(--muted);margin-bottom:20px}
+.tracking-box input{margin-bottom:15px}
+.quote-section{background:white}
+.quote-form{max-width:850px;margin:auto;padding:35px;background:var(--light);border-radius:12px}
+.quote-form .form-grid{gap:18px}
+.quote-form textarea{resize:vertical;min-height:100px}
+.faq-list{max-width:800px;margin:auto}
+.faq-item{background:white;padding:20px;margin-bottom:12px;border-radius:7px}
+.faq-item h3{color:var(--navy);font-size:16px;margin-bottom:8px}
+.faq-item p{color:var(--muted);font-size:14px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.contact-card{padding:30px;background:var(--light);text-align:center;border-radius:8px}
+.contact-card h3{color:var(--navy);margin:10px 0}
+.contact-card p,.contact-card a{color:var(--muted);word-break:break-word}
+footer{background:#0a1421;color:white;padding:50px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px;margin-bottom:35px}
+footer h3{color:var(--orange);margin-bottom:15px}
+footer p,footer a{color:#bdc7d3;font-size:14px}
+footer a{display:block;margin-bottom:8px}
+footer a:hover{color:var(--orange)}
+.copyright{border-top:1px solid #283647;padding-top:20px;text-align:center;color:#9aa7b7;font-size:13px}
+.whatsapp-float{position:fixed;bottom:22px;right:22px;background:#25d366;color:white;padding:14px 20px;border-radius:50px;font-weight:bold;box-shadow:0 5px 15px rgba(0,0,0,.2);z-index:999}
+
+@media(max-width:900px){
+.services-grid{grid-template-columns:repeat(2,1fr)}
+.process-grid{grid-template-columns:repeat(2,1fr)}
+.about-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+.menu-toggle{display:block}
+.nav-links{display:none;position:absolute;top:88px;left:0;width:100%;background:var(--navy);flex-direction:column;padding:25px;gap:20px}
+.nav-links.active{display:flex}
+.hero{padding:85px 0;min-height:500px}
+.hero h1{font-size:35px}
+.hero p{font-size:15px}
+.section-heading h2,.about-content h2{font-size:28px}
+.services-grid,.process-grid,.destination-grid,.why-grid,.contact-grid,.form-grid,.footer-grid{grid-template-columns:1fr}
+.packing-box{flex-direction:column;align-items:flex-start;padding:30px}
+.quote-form,.calculator-box{padding:22px}
+.whatsapp-float{padding:12px 16px;font-size:13px}
+.calculator-tabs button{font-size:13px;padding:12px 5px}
 }
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--text);
-    line-height: 1.6;
-}
-
-a {
-    text-decoration: none;
-}
-
-.container {
-    width: 90%;
-    max-width: 1200px;
-    margin: auto;
-}
-
-.btn {
-    display: inline-block;
-    padding: 13px 25px;
-    border-radius: 5px;
-    font-weight: bold;
-    transition: 0.3s;
-    cursor: pointer;
-    border: none;
-}
-
-.btn-orange {
-    background: var(--orange);
-    color: white;
-}
-
-.btn-orange:hover {
-    background: #e56d00;
-    transform: translateY(-2px);
-}
-
-.btn-outline {
-    border: 2px solid white;
-    color: white;
-}
-
-.btn-outline:hover {
-    background: white;
-    color: var(--navy);
-}
-
-/* HEADER */
-
-header {
-    background: var(--navy);
-    padding: 15px 0;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo-area {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.logo-area img {
-    width: 58px;
-    height: 58px;
-    object-fit: contain;
-    border-radius: 5px;
-    background: white;
-}
-
-.logo-text {
-    color: white;
-    font-size: 19px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.logo-text span {
-    display: block;
-    color: var(--orange);
-    font-size: 11px;
-    letter-spacing: 3px;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
-
-.nav-links a {
-    color: white;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.nav-links a:hover {
-    color: var(--orange);
-}
-
-.menu-toggle {
-    display: none;
-    color: white;
-    font-size: 28px;
-    background: none;
-    border: none;
-    cursor: pointer;
-}
-
-/* HERO */
-
-.hero {
-    background:
-    linear-gradient(90deg, rgba(10,23,40,0.96), rgba(10,23,40,0.65)),
-    url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1800&q=85");
-
-    background-size: cover;
-    background-position: center;
-    color: white;
-    padding: 120px 0;
-    min-height: 570px;
-    display: flex;
-    align-items: center;
-}
-
-.hero-content {
-    max-width: 700px;
-}
-
-.hero-label {
-    color: var(--orange);
-    font-weight: bold;
-    letter-spacing: 3px;
-    font-size: 13px;
-    margin-bottom: 18px;
-}
-
-.hero h1 {
-    font-size: 49px;
-    line-height: 1.2;
-    margin-bottom: 22px;
-}
-
-.hero h1 span {
-    color: var(--orange);
-}
-
-.hero p {
-    font-size: 17px;
-    color: #e1e7ef;
-    max-width: 620px;
-    margin-bottom: 30px;
-}
-
-.hero-buttons {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-/* COMMON SECTIONS */
-
-section {
-    padding: 80px 0;
-}
-
-.section-heading {
-    text-align: center;
-    max-width: 700px;
-    margin: 0 auto 45px;
-}
-
-.section-heading .tag {
-    color: var(--orange);
-    font-weight: bold;
-    letter-spacing: 2px;
-    font-size: 13px;
-}
-
-.section-heading h2 {
-    color: var(--navy);
-    font-size: 34px;
-    margin: 10px 0;
-}
-
-.section-heading p {
-    color: var(--muted);
-}
-
-/* ABOUT */
-
-.about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 45px;
-    align-items: center;
-}
-
-.about-content h2 {
-    color: var(--navy);
-    font-size: 34px;
-    margin-bottom: 20px;
-}
-
-.about-content p {
-    color: var(--muted);
-    margin-bottom: 15px;
-}
-
-.about-image {
-    min-height: 330px;
-    border-radius: 12px;
-    background:
-    linear-gradient(rgba(16,28,44,0.15), rgba(16,28,44,0.15)),
-    url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=85");
-
-    background-size: cover;
-    background-position: center;
-}
-
-/* SERVICES */
-
-.services-section {
-    background: var(--light);
-}
-
-.services-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-}
-
-.service-card {
-    background: white;
-    padding: 30px 23px;
-    border-radius: 10px;
-    border-bottom: 4px solid transparent;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-    transition: 0.3s;
-}
-
-.service-card:hover {
-    transform: translateY(-7px);
-    border-bottom-color: var(--orange);
-}
-
-.service-icon {
-    font-size: 36px;
-    margin-bottom: 17px;
-}
-
-.service-card h3 {
-    color: var(--navy);
-    margin-bottom: 12px;
-    font-size: 19px;
-}
-
-.service-card p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* PROCESS */
-
-.process-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-}
-
-.process-card {
-    text-align: center;
-    padding: 20px;
-}
-
-.process-number {
-    width: 65px;
-    height: 65px;
-    border-radius: 50%;
-    background: var(--navy);
-    color: white;
-    font-size: 24px;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 20px;
-    border: 4px solid #ffe2c5;
-}
-
-.process-card h3 {
-    color: var(--navy);
-    margin-bottom: 10px;
-}
-
-.process-card p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* DESTINATIONS */
-
-.destination-section {
-    background: var(--navy);
-    color: white;
-}
-
-.destination-section .section-heading h2 {
-    color: white;
-}
-
-.destination-section .section-heading p {
-    color: #cbd4df;
-}
-
-.destination-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.destination-card {
-    padding: 25px;
-    text-align: center;
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 8px;
-    background: rgba(255,255,255,0.05);
-}
-
-.destination-card span {
-    font-size: 35px;
-}
-
-.destination-card h3 {
-    margin-top: 10px;
-}
-
-.destination-note {
-    text-align: center;
-    color: #cbd4df;
-    font-size: 13px;
-    margin-top: 25px;
-}
-
-/* WHY CHOOSE US */
-
-.why-section {
-    background: var(--light);
-}
-
-.why-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-}
-
-.why-card {
-    background: white;
-    padding: 28px;
-    border-radius: 9px;
-}
-
-.why-card h3 {
-    color: var(--navy);
-    margin-bottom: 10px;
-}
-
-.why-card p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* PACKING */
-
-.packing-box {
-    background: var(--navy);
-    color: white;
-    border-radius: 12px;
-    padding: 45px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px;
-}
-
-.packing-box h2 {
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-.packing-box p {
-    color: #d1dae5;
-    max-width: 650px;
-}
-
-/* TRACKING */
-
-.tracking-section {
-    background: var(--light);
-}
-
-.tracking-box {
-    max-width: 650px;
-    margin: auto;
-    background: white;
-    padding: 35px;
-    border-radius: 10px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
-    text-align: center;
-}
-
-.tracking-box h2 {
-    color: var(--navy);
-    margin-bottom: 12px;
-}
-
-.tracking-box p {
-    color: var(--muted);
-    margin-bottom: 20px;
-}
-
-.tracking-box input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #d9dee5;
-    border-radius: 5px;
-    margin-bottom: 15px;
-    font-size: 15px;
-}
-
-/* QUOTE FORM */
-
-.quote-section {
-    background: white;
-}
-
-.quote-form {
-    max-width: 850px;
-    margin: auto;
-    padding: 35px;
-    background: var(--light);
-    border-radius: 12px;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-}
-
-.form-group {
-    margin-bottom: 18px;
-}
-
-.form-group label {
-    display: block;
-    font-weight: bold;
-    color: var(--navy);
-    margin-bottom: 7px;
-    font-size: 14px;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #d5dce5;
-    border-radius: 5px;
-    font-size: 14px;
-    background: white;
-}
-
-.form-group textarea {
-    resize: vertical;
-    min-height: 100px;
-}
-
-.form-group.full {
-    grid-column: 1 / -1;
-}
-
-.form-note {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 12px;
-}
-
-/* FAQ */
-
-.faq-section {
-    background: var(--light);
-}
-
-.faq-list {
-    max-width: 800px;
-    margin: auto;
-}
-
-.faq-item {
-    background: white;
-    padding: 20px;
-    margin-bottom: 12px;
-    border-radius: 7px;
-}
-
-.faq-item h3 {
-    color: var(--navy);
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-.faq-item p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* CONTACT */
-
-.contact-section {
-    background: white;
-}
-
-.contact-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.contact-card {
-    padding: 30px;
-    background: var(--light);
-    text-align: center;
-    border-radius: 8px;
-}
-
-.contact-card h3 {
-    color: var(--navy);
-    margin: 10px 0;
-}
-
-.contact-card p,
-.contact-card a {
-    color: var(--muted);
-    word-break: break-word;
-}
-
-/* FOOTER */
-
-footer {
-    background: #0a1421;
-    color: white;
-    padding: 50px 0 20px;
-}
-
-.footer-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 35px;
-    margin-bottom: 35px;
-}
-
-footer h3 {
-    color: var(--orange);
-    margin-bottom: 15px;
-}
-
-footer p,
-footer a {
-    color: #bdc7d3;
-    font-size: 14px;
-}
-
-footer a {
-    display: block;
-    margin-bottom: 8px;
-}
-
-footer a:hover {
-    color: var(--orange);
-}
-
-.copyright {
-    border-top: 1px solid #283647;
-    padding-top: 20px;
-    text-align: center;
-    color: #9aa7b7;
-    font-size: 13px;
-}
-
-/* WHATSAPP BUTTON */
-
-.whatsapp-float {
-    position: fixed;
-    bottom: 22px;
-    right: 22px;
-    background: #25d366;
-    color: white;
-    padding: 14px 20px;
-    border-radius: 50px;
-    font-weight: bold;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    z-index: 999;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 900px) {
-
-    .services-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .process-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .about-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .footer-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-}
-
-@media(max-width: 700px) {
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 88px;
-        left: 0;
-        width: 100%;
-        background: var(--navy);
-        flex-direction: column;
-        padding: 25px;
-        gap: 20px;
-    }
-
-    .nav-links.active {
-        display: flex;
-    }
-
-    .hero {
-        padding: 85px 0;
-        min-height: 500px;
-    }
-
-    .hero h1 {
-        font-size: 35px;
-    }
-
-    .hero p {
-        font-size: 15px;
-    }
-
-    .section-heading h2,
-    .about-content h2 {
-        font-size: 28px;
-    }
-
-    .services-grid,
-    .process-grid,
-    .destination-grid,
-    .why-grid,
-    .contact-grid,
-    .form-grid,
-    .footer-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .packing-box {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 30px;
-    }
-
-    .quote-form {
-        padding: 22px;
-    }
-
-    .whatsapp-float {
-        padding: 12px 16px;
-        font-size: 13px;
-    }
-
-}
-
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-
 <header>
 <div class="container navbar">
-
-    <a href="#home" class="logo-area">
-        <img src="logo.jpeg" alt="RAM GLOBAL EXPRESS Logo">
-        <div class="logo-text">
-            RAM GLOBAL EXPRESS
-            <span>CONNECTING DESTINATIONS</span>
-        </div>
-    </a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">☰</button>
-
-    <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#process">How It Works</a>
-        <a href="#tracking">Tracking</a>
-        <a href="#quote">Get a Quote</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
+<a href="#home" class="logo-area">
+<img src="logo.jpeg" alt="RAM GLOBAL EXPRESS Logo">
+<div class="logo-text">RAM GLOBAL EXPRESS<span>CONNECTING DESTINATIONS</span></div>
+</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">☰</button>
+<nav class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#calculator">Rates</a>
+<a href="#process">How It Works</a>
+<a href="#tracking">Tracking</a>
+<a href="#quote">Get a Quote</a>
+<a href="#contact">Contact</a>
+</nav>
 </div>
 </header>
 
-<!-- HERO -->
-
 <section class="hero" id="home">
 <div class="container">
-
-    <div class="hero-content">
-
-        <div class="hero-label">DOMESTIC & INTERNATIONAL COURIER</div>
-
-        <h1>
-            Your Trusted Partner for
-            <span>Global Shipping</span>
-        </h1>
-
-        <p>
-            From Visakhapatnam to destinations across the world,
-            RAM GLOBAL EXPRESS helps individuals and businesses
-            arrange domestic and international parcel delivery.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="#quote" class="btn btn-orange">Request a Quote</a>
-            <a href="#services" class="btn btn-outline">Explore Services</a>
-        </div>
-
-    </div>
-
+<div class="hero-content">
+<div class="hero-label">DOMESTIC & INTERNATIONAL COURIER</div>
+<h1>Your Trusted Partner for <span>Global Shipping</span></h1>
+<p>From Visakhapatnam to destinations across the world, RAM GLOBAL EXPRESS helps individuals and businesses arrange domestic and international parcel delivery.</p>
+<div class="hero-buttons">
+<a href="#quote" class="btn btn-orange">Request a Quote</a>
+<a href="#calculator" class="btn btn-outline">Calculate Shipping Cost</a>
+</div>
+</div>
 </div>
 </section>
-
-<!-- ABOUT -->
 
 <section id="about">
 <div class="container about-grid">
-
-    <div class="about-content">
-
-        <div class="hero-label">ABOUT OUR COMPANY</div>
-
-        <h2>Connecting People and Businesses Through Reliable Shipping</h2>
-
-        <p>
-            RAM GLOBAL EXPRESS is a courier and shipping service
-            based in Visakhapatnam, Andhra Pradesh, India.
-        </p>
-
-        <p>
-            We help individuals, families and businesses arrange
-            domestic and international parcel shipments through
-            courier service partners.
-        </p>
-
-        <p>
-            Our focus is on customer assistance, shipment coordination,
-            packing support and clear communication throughout
-            the shipping process.
-        </p>
-
-        <a href="#contact" class="btn btn-orange">Contact Us</a>
-
-    </div>
-
-    <div class="about-image"></div>
-
+<div class="about-content">
+<div class="hero-label">ABOUT OUR COMPANY</div>
+<h2>Connecting People and Businesses Through Reliable Shipping</h2>
+<p>RAM GLOBAL EXPRESS is a courier and shipping service based in Visakhapatnam, Andhra Pradesh, India.</p>
+<p>We help individuals, families and businesses arrange domestic and international parcel shipments through courier service partners.</p>
+<p>Our focus is on customer assistance, shipment coordination, packing support and clear communication throughout the shipping process.</p>
+<a href="#contact" class="btn btn-orange">Contact Us</a>
+</div>
+<div class="about-image"></div>
 </div>
 </section>
-
-<!-- SERVICES -->
 
 <section class="services-section" id="services">
 <div class="container">
-
-    <div class="section-heading">
-        <div class="tag">WHAT WE OFFER</div>
-        <h2>Our Courier Services</h2>
-        <p>
-            Shipping assistance designed for individuals,
-            families and businesses.
-        </p>
-    </div>
-
-    <div class="services-grid">
-
-        <div class="service-card">
-            <div class="service-icon">🌍</div>
-            <h3>International Courier</h3>
-            <p>
-                Arrange parcel shipments from India to supported
-                international destinations.
-            </p>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">📦</div>
-            <h3>Domestic Courier</h3>
-            <p>
-                Courier arrangements for parcels and documents
-                across India.
-            </p>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">🏢</div>
-            <h3>Business Shipping</h3>
-            <p>
-                Shipping assistance for small businesses,
-                sellers and regular parcel requirements.
-            </p>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">🛡️</div>
-            <h3>Packing Services</h3>
-            <p>
-                Packing assistance to help prepare parcels
-                for domestic and international shipping.
-            </p>
-        </div>
-
-    </div>
-
+<div class="section-heading">
+<div class="tag">WHAT WE OFFER</div>
+<h2>Our Courier Services</h2>
+<p>Shipping assistance designed for individuals, families and businesses.</p>
+</div>
+<div class="services-grid">
+<div class="service-card"><div class="service-icon">🌍</div><h3>International Courier</h3><p>Arrange parcel shipments from India to supported international destinations.</p></div>
+<div class="service-card"><div class="service-icon">📦</div><h3>Domestic Courier</h3><p>Courier arrangements for parcels and documents across India.</p></div>
+<div class="service-card"><div class="service-icon">🏢</div><h3>Business Shipping</h3><p>Shipping assistance for small businesses, sellers and regular parcel requirements.</p></div>
+<div class="service-card"><div class="service-icon">🛡️</div><h3>Packing Services</h3><p>Packing assistance to help prepare parcels for domestic and international shipping.</p></div>
+</div>
 </div>
 </section>
 
-<!-- PROCESS -->
+<!-- SHIPPING RATE CALCULATOR -->
+<section class="calculator-section" id="calculator">
+<div class="container">
+<div class="section-heading">
+<div class="tag">INSTANT DEMO ESTIMATE</div>
+<h2>Calculate Your Shipping Cost</h2>
+<p>Enter your shipment details to calculate an illustrative shipping estimate.</p>
+</div>
+
+<div class="calculator-box">
+<div class="demo-notice">
+<strong>DEMO PRICING:</strong> These are sample prices for demonstration only, not confirmed courier rates. Actual charges will depend on courier partner rates, destination, chargeable weight, taxes and applicable surcharges.
+</div>
+
+<div class="calculator-tabs">
+<button type="button" id="domesticTab" class="active" onclick="selectShippingType('domestic')">🇮🇳 Domestic</button>
+<button type="button" id="internationalTab" onclick="selectShippingType('international')">🌍 International</button>
+</div>
+
+<div class="form-grid">
+<div class="form-group">
+<label for="rateOrigin">Origin PIN Code</label>
+<input id="rateOrigin" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 530016" value="530016">
+</div>
+
+<div class="form-group" id="domesticDestinationGroup">
+<label for="rateDestinationPin">Destination PIN Code</label>
+<input id="rateDestinationPin" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 500001">
+</div>
+
+<div class="form-group full" id="internationalDestinationGroup" style="display:none">
+<label for="rateCountry">Destination Country</label>
+<select id="rateCountry">
+<option value="UK">🇬🇧 United Kingdom</option>
+<option value="USA">🇺🇸 United States</option>
+<option value="Canada">🇨🇦 Canada</option>
+<option value="Australia">🇦🇺 Australia</option>
+<option value="UAE">🇦🇪 United Arab Emirates</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="rateWeight">Actual Parcel Weight (KG)</label>
+<input id="rateWeight" type="number" min="0.1" step="0.1" placeholder="e.g. 2">
+</div>
+
+<div class="form-group">
+<label>Parcel Dimensions (CM)</label>
+<div class="dimensions-grid">
+<input id="rateLength" type="number" min="1" placeholder="Length" aria-label="Length in centimetres">
+<input id="rateWidth" type="number" min="1" placeholder="Width" aria-label="Width in centimetres">
+<input id="rateHeight" type="number" min="1" placeholder="Height" aria-label="Height in centimetres">
+</div>
+</div>
+
+<div class="form-group full">
+<button type="button" class="btn btn-orange" style="width:100%" onclick="calculateRate()">Calculate Demo Price</button>
+</div>
+</div>
+
+<div class="rate-result" id="rateResult" aria-live="polite">
+<h3>Your Estimated Shipping Cost</h3>
+<div class="price-value" id="ratePrice">₹0</div>
+<p class="rate-details" id="rateWeightDetails"></p>
+<p class="rate-details" id="rateRouteDetails"></p>
+<p class="rate-details">This is an illustrative demo estimate only. Final shipping charges must be confirmed before booking.</p>
+<div class="rate-actions">
+<button type="button" class="btn btn-orange" onclick="requestCalculatedQuote()">Get Exact Quote</button>
+<button type="button" class="btn btn-outline" style="background:var(--navy);color:white" onclick="resetCalculator()">Calculate Again</button>
+</div>
+</div>
+
+<p class="form-note">Volumetric weight is demonstrated using the formula: Length × Width × Height ÷ 5000. Chargeable weight is the higher of actual and volumetric weight. The divisor and rates must be checked against your eventual courier partner's rules.</p>
+</div>
+</div>
+</section>
 
 <section id="process">
 <div class="container">
-
-    <div class="section-heading">
-        <div class="tag">SIMPLE PROCESS</div>
-        <h2>How Our Shipping Process Works</h2>
-        <p>
-            Four simple steps to get your parcel moving.
-        </p>
-    </div>
-
-    <div class="process-grid">
-
-        <div class="process-card">
-            <div class="process-number">01</div>
-            <h3>Contact Us</h3>
-            <p>
-                Share your parcel details, destination
-                and shipping requirements.
-            </p>
-        </div>
-
-        <div class="process-card">
-            <div class="process-number">02</div>
-            <h3>Get a Quote</h3>
-            <p>
-                Receive a quotation based on your parcel
-                and available shipping options.
-            </p>
-        </div>
-
-        <div class="process-card">
-            <div class="process-number">03</div>
-            <h3>Parcel Preparation</h3>
-            <p>
-                Arrange parcel packing and collection
-                or drop-off as agreed.
-            </p>
-        </div>
-
-        <div class="process-card">
-            <div class="process-number">04</div>
-            <h3>Shipment Dispatch</h3>
-            <p>
-                Your parcel is handed over to the
-                selected courier service partner.
-            </p>
-        </div>
-
-    </div>
-
+<div class="section-heading">
+<div class="tag">SIMPLE PROCESS</div>
+<h2>How Our Shipping Process Works</h2>
+<p>Four simple steps to get your parcel moving.</p>
+</div>
+<div class="process-grid">
+<div class="process-card"><div class="process-number">01</div><h3>Contact Us</h3><p>Share your parcel details, destination and shipping requirements.</p></div>
+<div class="process-card"><div class="process-number">02</div><h3>Get a Quote</h3><p>Receive a quotation based on your parcel and available shipping options.</p></div>
+<div class="process-card"><div class="process-number">03</div><h3>Parcel Preparation</h3><p>Arrange parcel packing and collection or drop-off as agreed.</p></div>
+<div class="process-card"><div class="process-number">04</div><h3>Shipment Dispatch</h3><p>Your parcel is handed over to the selected courier service partner.</p></div>
+</div>
 </div>
 </section>
-
-<!-- DESTINATIONS -->
 
 <section class="destination-section">
 <div class="container">
-
-    <div class="section-heading">
-        <div class="tag">INTERNATIONAL SHIPPING</div>
-        <h2>Shipping Beyond Borders</h2>
-        <p>
-            We help customers explore international shipping
-            options based on destination and courier availability.
-        </p>
-    </div>
-
-    <div class="destination-grid">
-
-        <div class="destination-card">
-            <span>🇬🇧</span>
-            <h3>United Kingdom</h3>
-        </div>
-
-        <div class="destination-card">
-            <span>🇺🇸</span>
-            <h3>United States</h3>
-        </div>
-
-        <div class="destination-card">
-            <span>🇨🇦</span>
-            <h3>Canada</h3>
-        </div>
-
-        <div class="destination-card">
-            <span>🇦🇺</span>
-            <h3>Australia</h3>
-        </div>
-
-        <div class="destination-card">
-            <span>🇦🇪</span>
-            <h3>United Arab Emirates</h3>
-        </div>
-
-        <div class="destination-card">
-            <span>🌍</span>
-            <h3>Other Destinations</h3>
-        </div>
-
-    </div>
-
-    <p class="destination-note">
-        Destination availability, restrictions and delivery options
-        are subject to courier partner service coverage.
-        Contact us to confirm availability.
-    </p>
-
+<div class="section-heading">
+<div class="tag">INTERNATIONAL SHIPPING</div>
+<h2>Shipping Beyond Borders</h2>
+<p>We help customers explore international shipping options based on destination and courier availability.</p>
+</div>
+<div class="destination-grid">
+<div class="destination-card"><span>🇬🇧</span><h3>United Kingdom</h3></div>
+<div class="destination-card"><span>🇺🇸</span><h3>United States</h3></div>
+<div class="destination-card"><span>🇨🇦</span><h3>Canada</h3></div>
+<div class="destination-card"><span>🇦🇺</span><h3>Australia</h3></div>
+<div class="destination-card"><span>🇦🇪</span><h3>United Arab Emirates</h3></div>
+<div class="destination-card"><span>🌍</span><h3>Other Destinations</h3></div>
+</div>
+<p class="destination-note">Destination availability, restrictions and delivery options are subject to courier partner service coverage. Contact us to confirm availability.</p>
 </div>
 </section>
-
-<!-- WHY CHOOSE US -->
 
 <section class="why-section">
 <div class="container">
-
-    <div class="section-heading">
-        <div class="tag">WHY RAM GLOBAL EXPRESS</div>
-        <h2>Shipping Support You Can Count On</h2>
-        <p>
-            We focus on making your shipping experience
-            straightforward and convenient.
-        </p>
-    </div>
-
-    <div class="why-grid">
-
-        <div class="why-card">
-            <h3>✓ Personal Assistance</h3>
-            <p>
-                Get support with shipment enquiries,
-                parcel details and available shipping options.
-            </p>
-        </div>
-
-        <div class="why-card">
-            <h3>✓ Packing Support</h3>
-            <p>
-                Assistance with preparing parcels
-                for shipping requirements.
-            </p>
-        </div>
-
-        <div class="why-card">
-            <h3>✓ Clear Communication</h3>
-            <p>
-                Stay informed through direct communication
-                about your shipment enquiry.
-            </p>
-        </div>
-
-        <div class="why-card">
-            <h3>✓ Domestic & International</h3>
-            <p>
-                Shipping assistance for both domestic
-                and international parcel requirements.
-            </p>
-        </div>
-
-        <div class="why-card">
-            <h3>✓ Business Support</h3>
-            <p>
-                Shipping enquiries for individuals,
-                sellers and small businesses.
-            </p>
-        </div>
-
-        <div class="why-card">
-            <h3>✓ Customer Convenience</h3>
-            <p>
-                Request quotations and contact our team
-                through the website.
-            </p>
-        </div>
-
-    </div>
-
+<div class="section-heading">
+<div class="tag">WHY RAM GLOBAL EXPRESS</div>
+<h2>Shipping Support You Can Count On</h2>
+<p>We focus on making your shipping experience straightforward and convenient.</p>
+</div>
+<div class="why-grid">
+<div class="why-card"><h3>✓ Personal Assistance</h3><p>Get support with shipment enquiries, parcel details and available shipping options.</p></div>
+<div class="why-card"><h3>✓ Packing Support</h3><p>Assistance with preparing parcels for shipping requirements.</p></div>
+<div class="why-card"><h3>✓ Clear Communication</h3><p>Stay informed through direct communication about your shipment enquiry.</p></div>
+<div class="why-card"><h3>✓ Domestic & International</h3><p>Shipping assistance for both domestic and international parcel requirements.</p></div>
+<div class="why-card"><h3>✓ Business Support</h3><p>Shipping enquiries for individuals, sellers and small businesses.</p></div>
+<div class="why-card"><h3>✓ Customer Convenience</h3><p>Request quotations and contact our team through the website.</p></div>
+</div>
 </div>
 </section>
-
-<!-- PACKING -->
 
 <section id="packing">
 <div class="container">
-
-    <div class="packing-box">
-
-        <div>
-            <h2>Need Help Packing Your Parcel?</h2>
-            <p>
-                Proper parcel preparation is an important part
-                of shipping. Contact us for packing assistance
-                and shipment preparation requirements.
-            </p>
-        </div>
-
-        <a href="#quote" class="btn btn-orange">Request Packing Support</a>
-
-    </div>
-
+<div class="packing-box">
+<div><h2>Need Help Packing Your Parcel?</h2><p>Proper parcel preparation is an important part of shipping. Contact us for packing assistance and shipment preparation requirements.</p></div>
+<a href="#quote" class="btn btn-orange">Request Packing Support</a>
+</div>
 </div>
 </section>
-
-<!-- TRACKING -->
 
 <section class="tracking-section" id="tracking">
 <div class="container">
-
-    <div class="tracking-box">
-
-        <div class="hero-label">SHIPMENT ENQUIRY</div>
-
-        <h2>Need an Update on Your Shipment?</h2>
-
-        <p>
-            Enter your tracking number to send a shipment
-            enquiry directly to our WhatsApp.
-        </p>
-
-        <input
-            type="text"
-            id="trackingNumber"
-            placeholder="Enter your tracking number"
-            required
-        >
-
-        <button class="btn btn-orange" onclick="trackShipment()">
-            Send Tracking Enquiry
-        </button>
-
-        <p class="form-note">
-            This feature sends an enquiry through WhatsApp.
-            It does not display live tracking information.
-        </p>
-
-    </div>
-
+<div class="tracking-box">
+<div class="hero-label">SHIPMENT ENQUIRY</div>
+<h2>Need an Update on Your Shipment?</h2>
+<p>Enter your tracking number to send a shipment enquiry directly to our WhatsApp.</p>
+<input type="text" id="trackingNumber" placeholder="Enter your tracking number">
+<button class="btn btn-orange" onclick="trackShipment()">Send Tracking Enquiry</button>
+<p class="form-note">This feature sends an enquiry through WhatsApp. It does not display live tracking information.</p>
+</div>
 </div>
 </section>
-
-<!-- QUOTATION FORM -->
 
 <section class="quote-section" id="quote">
 <div class="container">
+<div class="section-heading">
+<div class="tag">REQUEST A QUOTATION</div>
+<h2>Tell Us About Your Shipment</h2>
+<p>Submit your parcel details. Our team can contact you regarding available shipping options and pricing.</p>
+</div>
 
-    <div class="section-heading">
-        <div class="tag">REQUEST A QUOTATION</div>
-        <h2>Tell Us About Your Shipment</h2>
-        <p>
-            Submit your parcel details. Our team can contact
-            you regarding available shipping options and pricing.
-        </p>
-    </div>
+<form class="quote-form" id="quoteForm">
+<input type="hidden" name="access_key" value="0809d4dd-561c-4ebe-b78c-2583c7e53df4">
+<input type="hidden" name="subject" value="New Quotation Request - RAM GLOBAL EXPRESS">
+<input type="hidden" name="from_name" value="RAM GLOBAL EXPRESS Website">
 
-    <form class="quote-form" id="quoteForm">
+<div class="form-grid">
+<div class="form-group"><label for="name">Full Name *</label><input type="text" id="name" name="name" placeholder="Your name" required></div>
+<div class="form-group"><label for="phone">Mobile Number *</label><input type="tel" id="phone" name="phone" placeholder="Your mobile number" required></div>
+<div class="form-group"><label for="email">Email Address *</label><input type="email" id="email" name="email" placeholder="Your email address" required></div>
+<div class="form-group"><label for="shippingType">Shipping Type *</label><select id="shippingType" name="shippingType" required><option value="">Select shipping type</option><option value="International Courier">International Courier</option><option value="Domestic Courier">Domestic Courier</option></select></div>
+<div class="form-group"><label for="destination">Destination *</label><input type="text" id="destination" name="destination" placeholder="Country or Indian city" required></div>
+<div class="form-group"><label for="parcelType">Parcel Type *</label><select id="parcelType" name="parcelType" required><option value="">Select parcel type</option><option value="Documents">Documents</option><option value="Clothing">Clothing</option><option value="Personal Items">Personal Items</option><option value="Business Products">Business Products</option><option value="Other">Other</option></select></div>
+<div class="form-group"><label for="weight">Approximate Weight (KG) *</label><input type="number" id="weight" name="weight" min="0.1" step="0.1" placeholder="Example: 5" required></div>
+<div class="form-group"><label for="dimensions">Parcel Dimensions</label><input type="text" id="dimensions" name="dimensions" placeholder="Length × Width × Height"></div>
+<div class="form-group"><label for="packing">Packing Required?</label><select id="packing" name="packing"><option value="Yes">Yes</option><option value="No">No</option><option value="Not Sure">Not Sure</option></select></div>
+<div class="form-group"><label for="pickup">Pickup Preference</label><select id="pickup" name="pickup"><option value="Drop-off">Drop-off</option><option value="Pickup Enquiry">Pickup Enquiry</option><option value="Not Sure">Not Sure</option></select></div>
+<div class="form-group full"><label for="message">Additional Requirements</label><textarea id="message" name="message" placeholder="Tell us more about your shipment"></textarea></div>
+</div>
 
-        <input type="hidden" name="access_key"
-        value="0809d4dd-561c-4ebe-b78c-2583c7e53df4">
-
-        <input type="hidden" name="subject"
-        value="New Quotation Request - RAM GLOBAL EXPRESS">
-
-        <input type="hidden" name="from_name"
-        value="RAM GLOBAL EXPRESS Website">
-
-        <div class="form-grid">
-
-            <div class="form-group">
-                <label for="name">Full Name *</label>
-                <input type="text" id="name" name="name"
-                placeholder="Your name" required>
-            </div>
-
-            <div class="form-group">
-                <label for="phone">Mobile Number *</label>
-                <input type="tel" id="phone" name="phone"
-                placeholder="Your mobile number" required>
-            </div>
-
-            <div class="form-group">
-                <label for="email">Email Address *</label>
-                <input type="email" id="email" name="email"
-                placeholder="Your email address" required>
-            </div>
-
-            <div class="form-group">
-                <label for="shippingType">Shipping Type *</label>
-                <select id="shippingType" name="shippingType" required>
-                    <option value="">Select shipping type</option>
-                    <option value="International Courier">International Courier</option>
-                    <option value="Domestic Courier">Domestic Courier</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="destination">Destination *</label>
-                <input type="text" id="destination"
-                name="destination"
-                placeholder="Country or Indian city" required>
-            </div>
-
-            <div class="form-group">
-                <label for="parcelType">Parcel Type *</label>
-                <select id="parcelType" name="parcelType" required>
-                    <option value="">Select parcel type</option>
-                    <option value="Documents">Documents</option>
-                    <option value="Clothing">Clothing</option>
-                    <option value="Personal Items">Personal Items</option>
-                    <option value="Business Products">Business Products</option>
-                    <option value="Other">Other</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="weight">Approximate Weight (KG) *</label>
-                <input type="number" id="weight" name="weight"
-                min="0.1" step="0.1"
-                placeholder="Example: 5" required>
-            </div>
-
-            <div class="form-group">
-                <label for="dimensions">Parcel Dimensions</label>
-                <input type="text" id="dimensions" name="dimensions"
-                placeholder="Length × Width × Height">
-            </div>
-
-            <div class="form-group">
-                <label for="packing">Packing Required?</label>
-                <select id="packing" name="packing">
-                    <option value="Yes">Yes</option>
-                    <option value="No">No</option>
-                    <option value="Not Sure">Not Sure</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="pickup">Pickup Preference</label>
-                <select id="pickup" name="pickup">
-                    <option value="Drop-off">Drop-off</option>
-                    <option value="Pickup Enquiry">Pickup Enquiry</option>
-                    <option value="Not Sure">Not Sure</option>
-                </select>
-            </div>
-
-            <div class="form-group full">
-                <label for="message">Additional Requirements</label>
-                <textarea id="message" name="message"
-                placeholder="Tell us more about your shipment"></textarea>
-            </div>
-
-        </div>
-
-        <button type="submit" class="btn btn-orange" id="submitBtn">
-            Submit Quotation Request
-        </button>
-
-        <p class="form-note" id="formStatus">
-            Your information will be used to respond to your enquiry.
-        </p>
-
-    </form>
-
+<button type="submit" class="btn btn-orange" id="submitBtn">Submit Quotation Request</button>
+<p class="form-note" id="formStatus">Your information will be used to respond to your enquiry.</p>
+</form>
 </div>
 </section>
-
-<!-- FAQ -->
 
 <section class="faq-section" id="faq">
 <div class="container">
-
-    <div class="section-heading">
-        <div class="tag">FREQUENTLY ASKED QUESTIONS</div>
-        <h2>Common Shipping Questions</h2>
-        <p>
-            Some useful information before sending your parcel.
-        </p>
-    </div>
-
-    <div class="faq-list">
-
-        <div class="faq-item">
-            <h3>1. Do you provide international courier services?</h3>
-            <p>
-                Yes. We assist with international courier arrangements
-                to destinations supported by our courier partners.
-            </p>
-        </div>
-
-        <div class="faq-item">
-            <h3>2. Can I send parcels from Visakhapatnam to the UK?</h3>
-            <p>
-                You can contact us with your parcel details.
-                We will check available shipping options and provide
-                a quotation.
-            </p>
-        </div>
-
-        <div class="faq-item">
-            <h3>3. How is courier pricing calculated?</h3>
-            <p>
-                Pricing depends on destination, parcel weight,
-                dimensions, service availability and other applicable
-                shipping charges.
-            </p>
-        </div>
-
-        <div class="faq-item">
-            <h3>4. Do you provide packing services?</h3>
-            <p>
-                Yes. Contact us to discuss packing assistance
-                for your parcel.
-            </p>
-        </div>
-
-        <div class="faq-item">
-            <h3>5. How can I enquire about my shipment?</h3>
-            <p>
-                You can enter your tracking number in our shipment
-                enquiry section or contact us through WhatsApp.
-            </p>
-        </div>
-
-        <div class="faq-item">
-            <h3>6. Are all items accepted for shipping?</h3>
-            <p>
-                No. Shipments are subject to courier partner rules,
-                destination-country regulations and prohibited-item
-                restrictions. Confirm acceptance before sending.
-            </p>
-        </div>
-
-    </div>
-
+<div class="section-heading">
+<div class="tag">FREQUENTLY ASKED QUESTIONS</div>
+<h2>Common Shipping Questions</h2>
+<p>Some useful information before sending your parcel.</p>
+</div>
+<div class="faq-list">
+<div class="faq-item"><h3>1. Do you provide international courier services?</h3><p>Yes. We assist with international courier arrangements to destinations supported by our courier partners.</p></div>
+<div class="faq-item"><h3>2. Can I send parcels from Visakhapatnam to the UK?</h3><p>Contact us with your parcel details. We will check available shipping options and provide a quotation.</p></div>
+<div class="faq-item"><h3>3. How is courier pricing calculated?</h3><p>Pricing depends on destination, parcel weight, dimensions, service availability and other applicable shipping charges.</p></div>
+<div class="faq-item"><h3>4. Do you provide packing services?</h3><p>Yes. Contact us to discuss packing assistance for your parcel.</p></div>
+<div class="faq-item"><h3>5. How can I enquire about my shipment?</h3><p>You can enter your tracking number in our shipment enquiry section or contact us through WhatsApp.</p></div>
+<div class="faq-item"><h3>6. Are all items accepted for shipping?</h3><p>No. Shipments are subject to courier partner rules, destination-country regulations and prohibited-item restrictions. Confirm acceptance before sending.</p></div>
+</div>
 </div>
 </section>
-
-<!-- CONTACT -->
 
 <section class="contact-section" id="contact">
 <div class="container">
-
-    <div class="section-heading">
-        <div class="tag">GET IN TOUCH</div>
-        <h2>Contact RAM GLOBAL EXPRESS</h2>
-        <p>
-            Have a shipment requirement? Contact us for assistance.
-        </p>
-    </div>
-
-    <div class="contact-grid">
-
-        <div class="contact-card">
-            <div class="service-icon">📍</div>
-            <h3>Our Location</h3>
-            <p>Visakhapatnam, Andhra Pradesh, India</p>
-        </div>
-
-        <div class="contact-card">
-            <div class="service-icon">📞</div>
-            <h3>WhatsApp / Phone</h3>
-            <a href="https://wa.me/919059084876"
-            target="_blank" rel="noopener">
-                +91 90590 84876
-            </a>
-        </div>
-
-        <div class="contact-card">
-            <div class="service-icon">✉️</div>
-            <h3>Email</h3>
-            <a href="mailto:anil.sairam@gmail.com">
-                anil.sairam023@gmail.com
-            </a>
-        </div>
-
-    </div>
-
+<div class="section-heading">
+<div class="tag">GET IN TOUCH</div>
+<h2>Contact RAM GLOBAL EXPRESS</h2>
+<p>Have a shipment requirement? Contact us for assistance.</p>
+</div>
+<div class="contact-grid">
+<div class="contact-card"><div class="service-icon">📍</div><h3>Our Location</h3><p>Visakhapatnam, Andhra Pradesh, India</p></div>
+<div class="contact-card"><div class="service-icon">📞</div><h3>WhatsApp / Phone</h3><a href="https://wa.me/919059084876" target="_blank" rel="noopener">+91 90590 84876</a></div>
+<div class="contact-card"><div class="service-icon">✉️</div><h3>Email</h3><a href="mailto:anil.sairam023@gmail.com">anil.sairam023@gmail.com</a></div>
+</div>
 </div>
 </section>
 
-<!-- FOOTER -->
-
 <footer>
 <div class="container">
-
-    <div class="footer-grid">
-
-        <div>
-            <h3>RAM GLOBAL EXPRESS</h3>
-            <p>
-                Your shipping assistance partner for domestic
-                and international courier requirements.
-                Based in Visakhapatnam, Andhra Pradesh, India.
-            </p>
-        </div>
-
-        <div>
-            <h3>Quick Links</h3>
-            <a href="#home">Home</a>
-            <a href="#about">About Us</a>
-            <a href="#services">Our Services</a>
-            <a href="#tracking">Shipment Enquiry</a>
-            <a href="#quote">Request a Quote</a>
-        </div>
-
-        <div>
-            <h3>Our Services</h3>
-            <a href="#services">International Courier</a>
-            <a href="#services">Domestic Courier</a>
-            <a href="#services">Business Shipping</a>
-            <a href="#packing">Packing Services</a>
-            <a href="#contact">Contact Us</a>
-        </div>
-
-    </div>
-
-    <div class="copyright">
-        © <span id="year"></span> RAM GLOBAL EXPRESS.
-        All Rights Reserved.
-    </div>
-
+<div class="footer-grid">
+<div><h3>RAM GLOBAL EXPRESS</h3><p>Your shipping assistance partner for domestic and international courier requirements. Based in Visakhapatnam, Andhra Pradesh, India.</p></div>
+<div><h3>Quick Links</h3><a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Our Services</a><a href="#calculator">Shipping Rates</a><a href="#tracking">Shipment Enquiry</a><a href="#quote">Request a Quote</a></div>
+<div><h3>Our Services</h3><a href="#services">International Courier</a><a href="#services">Domestic Courier</a><a href="#services">Business Shipping</a><a href="#packing">Packing Services</a><a href="#contact">Contact Us</a></div>
+</div>
+<div class="copyright">© <span id="year"></span> RAM GLOBAL EXPRESS. All Rights Reserved.</div>
 </div>
 </footer>
 
-<!-- WHATSAPP FLOATING BUTTON -->
-
-<a class="whatsapp-float"
-href="https://wa.me/919059084876"
-target="_blank" rel="noopener">
-    WhatsApp Us
-</a>
+<a class="whatsapp-float" href="https://wa.me/919059084876" target="_blank" rel="noopener">WhatsApp Us</a>
 
 <script>
+const BUSINESS_WHATSAPP = "919059084876";
+
+// DEMO PRICING SETTINGS - CHANGE THESE LATER AFTER PARTNERSHIP.
+// These sample rates are not verified courier rates.
+const DEMO_RATES = {
+    domestic: {
+        baseWeight: 0.5,
+        basePrice: 80,
+        extraHalfKg: 45
+    },
+    international: {
+        UK: {basePrice: 1200, extraHalfKg: 350},
+        USA: {basePrice: 1400, extraHalfKg: 400},
+        Canada: {basePrice: 1350, extraHalfKg: 380},
+        Australia: {basePrice: 1300, extraHalfKg: 370},
+        UAE: {basePrice: 950, extraHalfKg: 250}
+    },
+    volumetricDivisor: 5000
+};
+
+let selectedShippingType = "domestic";
+let lastRateQuote = null;
 
 // MOBILE NAVIGATION
-
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -1433,50 +488,157 @@ document.querySelectorAll(".nav-links a").forEach(function(link) {
     });
 });
 
-// BUSINESS DETAILS
+// SELECT DOMESTIC OR INTERNATIONAL
+function selectShippingType(type) {
+    selectedShippingType = type;
+    document.getElementById("domesticTab").classList.toggle("active", type === "domestic");
+    document.getElementById("internationalTab").classList.toggle("active", type === "international");
+    document.getElementById("domesticDestinationGroup").style.display = type === "domestic" ? "block" : "none";
+    document.getElementById("internationalDestinationGroup").style.display = type === "international" ? "block" : "none";
+    document.getElementById("rateResult").style.display = "none";
+    lastRateQuote = null;
+}
 
-const BUSINESS_WHATSAPP = "919059084876";
+// CALCULATE DEMO RATE
+function calculateRate() {
+    const origin = document.getElementById("rateOrigin").value.trim();
+    const actualWeight = Number(document.getElementById("rateWeight").value);
+    const length = Number(document.getElementById("rateLength").value);
+    const width = Number(document.getElementById("rateWidth").value);
+    const height = Number(document.getElementById("rateHeight").value);
+
+    if (!/^[0-9]{6}$/.test(origin)) {
+        alert("Please enter a valid 6-digit origin PIN code.");
+        return;
+    }
+
+    if (!actualWeight || actualWeight <= 0 || !length || !width || !height || length <= 0 || width <= 0 || height <= 0) {
+        alert("Please enter a valid parcel weight and all three parcel dimensions.");
+        return;
+    }
+
+    let destination;
+    let routeText;
+    let basePrice;
+    let extraHalfKg;
+
+    if (selectedShippingType === "domestic") {
+        destination = document.getElementById("rateDestinationPin").value.trim();
+
+        if (!/^[0-9]{6}$/.test(destination)) {
+            alert("Please enter a valid 6-digit destination PIN code.");
+            return;
+        }
+
+        basePrice = DEMO_RATES.domestic.basePrice;
+        extraHalfKg = DEMO_RATES.domestic.extraHalfKg;
+        routeText = "Domestic: " + origin + " to " + destination;
+    } else {
+        destination = document.getElementById("rateCountry").value;
+        const countryNames = {
+            UK: "United Kingdom",
+            USA: "United States",
+            Canada: "Canada",
+            Australia: "Australia",
+            UAE: "United Arab Emirates"
+        };
+        basePrice = DEMO_RATES.international[destination].basePrice;
+        extraHalfKg = DEMO_RATES.international[destination].extraHalfKg;
+        routeText = "International: " + origin + " to " + countryNames[destination];
+    }
+
+    const volumetricWeight = (length * width * height) / DEMO_RATES.volumetricDivisor;
+    const chargeableWeight = Math.max(actualWeight, volumetricWeight);
+
+    // Demo rate is rounded up to the next 0.5 kg slab.
+    const slabs = Math.max(0, Math.ceil((chargeableWeight - 0.5) / 0.5));
+    const estimatedPrice = basePrice + (slabs * extraHalfKg);
+
+    lastRateQuote = {
+        type: selectedShippingType,
+        origin: origin,
+        destination: destination,
+        actualWeight: actualWeight,
+        volumetricWeight: volumetricWeight,
+        chargeableWeight: chargeableWeight,
+        dimensions: length + " x " + width + " x " + height + " cm",
+        price: estimatedPrice,
+        route: routeText
+    };
+
+    document.getElementById("ratePrice").textContent =
+        "₹" + estimatedPrice.toLocaleString("en-IN");
+
+    document.getElementById("rateWeightDetails").textContent =
+        "Actual weight: " + actualWeight.toFixed(2) +
+        " kg | Volumetric weight: " + volumetricWeight.toFixed(2) +
+        " kg | Chargeable weight: " + chargeableWeight.toFixed(2) + " kg";
+
+    document.getElementById("rateRouteDetails").textContent =
+        routeText + " | Dimensions: " + lastRateQuote.dimensions;
+
+    document.getElementById("rateResult").style.display = "block";
+    document.getElementById("rateResult").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+// SEND CALCULATED DETAILS TO QUOTATION FORM
+function requestCalculatedQuote() {
+    if (!lastRateQuote) return;
+
+    const q = lastRateQuote;
+
+    document.getElementById("shippingType").value =
+        q.type === "domestic" ? "Domestic Courier" : "International Courier";
+
+    document.getElementById("destination").value =
+        q.type === "domestic" ? q.destination : document.getElementById("rateCountry").selectedOptions[0].text;
+
+    document.getElementById("weight").value = q.actualWeight;
+    document.getElementById("dimensions").value = q.dimensions;
+
+    document.getElementById("message").value =
+        "Origin PIN: " + q.origin +
+        "\nDestination: " + q.destination +
+        "\nDemo estimated price: ₹" + q.price +
+        "\nActual weight: " + q.actualWeight + " kg" +
+        "\nVolumetric weight: " + q.volumetricWeight.toFixed(2) + " kg" +
+        "\nChargeable weight: " + q.chargeableWeight.toFixed(2) + " kg" +
+        "\nPlease confirm the actual courier quotation.";
+
+    document.getElementById("quote").scrollIntoView({behavior:"smooth"});
+}
+
+function resetCalculator() {
+    document.getElementById("rateResult").style.display = "none";
+    lastRateQuote = null;
+}
 
 // TRACKING ENQUIRY
-
 function trackShipment() {
-
-    const trackingNumber =
-    document.getElementById("trackingNumber").value.trim();
+    const trackingNumber = document.getElementById("trackingNumber").value.trim();
 
     if (!trackingNumber) {
         alert("Please enter your tracking number.");
         return;
     }
 
-    const message =
-    "Hello RAM GLOBAL EXPRESS, I would like to enquire about my shipment. Tracking Number: " +
-    trackingNumber;
-
-    const whatsappURL =
-    "https://wa.me/" + BUSINESS_WHATSAPP +
-    "?text=" + encodeURIComponent(message);
-
-    window.open(whatsappURL, "_blank");
-
+    const message = "Hello RAM GLOBAL EXPRESS, I would like to enquire about my shipment. Tracking Number: " + trackingNumber;
+    window.open("https://wa.me/" + BUSINESS_WHATSAPP + "?text=" + encodeURIComponent(message), "_blank");
 }
 
 // QUOTATION FORM - WEB3FORMS + WHATSAPP
-
 const quoteForm = document.getElementById("quoteForm");
 
 quoteForm.addEventListener("submit", async function(event) {
-
     event.preventDefault();
-
-    const submitBtn = document.getElementById("submitBtn");
-    const formStatus = document.getElementById("formStatus");
 
     if (!quoteForm.checkValidity()) {
         quoteForm.reportValidity();
         return;
     }
 
+    const submitBtn = document.getElementById("submitBtn");
+    const formStatus = document.getElementById("formStatus");
     const formData = new FormData(quoteForm);
 
     const customerName = formData.get("name");
@@ -1488,18 +650,15 @@ quoteForm.addEventListener("submit", async function(event) {
     const weight = formData.get("weight");
 
     const whatsappMessage =
-    "New Quotation Enquiry - RAM GLOBAL EXPRESS\n\n" +
-    "Name: " + customerName + "\n" +
-    "Phone: " + customerPhone + "\n" +
-    "Email: " + customerEmail + "\n" +
-    "Shipping Type: " + shippingType + "\n" +
-    "Destination: " + destination + "\n" +
-    "Parcel Type: " + parcelType + "\n" +
-    "Weight: " + weight + " KG\n\n" +
-    "Please contact me regarding this shipment.";
-
-    // Open WhatsApp window before waiting for the email response.
-    // This helps avoid popup blockers.
+        "New Quotation Enquiry - RAM GLOBAL EXPRESS\n\n" +
+        "Name: " + customerName + "\n" +
+        "Phone: " + customerPhone + "\n" +
+        "Email: " + customerEmail + "\n" +
+        "Shipping Type: " + shippingType + "\n" +
+        "Destination: " + destination + "\n" +
+        "Parcel Type: " + parcelType + "\n" +
+        "Weight: " + weight + " KG\n\n" +
+        "Please contact me regarding this shipment.";
 
     const whatsappWindow = window.open("about:blank", "_blank");
 
@@ -1508,27 +667,20 @@ quoteForm.addEventListener("submit", async function(event) {
     formStatus.textContent = "Please wait. Sending your quotation request...";
 
     try {
-
-        const response = await fetch(
-            "https://api.web3forms.com/submit",
-            {
-                method: "POST",
-                body: formData
-            }
-        );
+        const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            body: formData
+        });
 
         const result = await response.json();
 
         if (result.success) {
-
-            formStatus.textContent =
-            "Your quotation request has been submitted successfully!";
-
+            formStatus.textContent = "Your quotation request has been submitted successfully!";
             formStatus.style.color = "green";
 
             const whatsappURL =
-            "https://wa.me/" + BUSINESS_WHATSAPP +
-            "?text=" + encodeURIComponent(whatsappMessage);
+                "https://wa.me/" + BUSINESS_WHATSAPP +
+                "?text=" + encodeURIComponent(whatsappMessage);
 
             if (whatsappWindow && !whatsappWindow.closed) {
                 whatsappWindow.location.href = whatsappURL;
@@ -1537,46 +689,23 @@ quoteForm.addEventListener("submit", async function(event) {
             }
 
             quoteForm.reset();
-
         } else {
-
-            if (whatsappWindow && !whatsappWindow.closed) {
-                whatsappWindow.close();
-            }
-
-            throw new Error(
-                result.message || "Unable to submit your request."
-            );
-
+            if (whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
+            throw new Error(result.message || "Unable to submit your request.");
         }
-
     } catch (error) {
-
-        if (whatsappWindow && !whatsappWindow.closed) {
-            whatsappWindow.close();
-        }
-
-        formStatus.textContent =
-        "Submission failed. Please try again or contact us through WhatsApp.";
-
+        if (whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
+        formStatus.textContent = "Submission failed. Please try again or contact us through WhatsApp.";
         formStatus.style.color = "red";
-
         console.error("Form submission error:", error);
-
     } finally {
-
         submitBtn.disabled = false;
         submitBtn.textContent = "Submit Quotation Request";
-
     }
-
 });
 
-// AUTOMATIC COPYRIGHT YEAR
-
-document.getElementById("year").textContent =
-new Date().getFullYear();
-
+// COPYRIGHT YEAR
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
